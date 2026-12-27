@@ -14,6 +14,7 @@ public class theHeartbreakerScript : MonoBehaviour
 
     public KMSelectable[] buttons;
     public KMSelectable sacrificeButton;
+    public KMSelectable resetButton;
     public GameObject[] buttonObjs;
     public TextMesh[] textNumbers;
     public Material[] buttonMat;
@@ -46,6 +47,12 @@ public class theHeartbreakerScript : MonoBehaviour
             SacrificePress();
             return false;
         };
+        resetButton.OnInteract += delegate ()
+        {
+            fullReset();
+            return false;
+        };
+
     }
 
     private void Start()
@@ -131,6 +138,9 @@ public class theHeartbreakerScript : MonoBehaviour
             moduleSolved = true;
             GetComponent<KMBombModule>().HandlePass();
             Audio.PlaySoundAtTransform("SolveSoundUnity", transform);
+            for (int i = 0; i < buttonObjs.Length; i++){
+                buttonObjs[i].GetComponent<MeshRenderer>().material = buttonMat[2];
+            }
             return;
         }
 
@@ -218,11 +228,6 @@ public class theHeartbreakerScript : MonoBehaviour
             yield return pos - 5;
         if (pos / 5 < 4)
             yield return pos + 5;
-    }
-
-    IEnumerator waitPeriod(float delay)
-    {
-        yield return new WaitForSeconds(delay);
     }
 
 #pragma warning disable 0414
